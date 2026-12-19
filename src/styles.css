@@ -252,6 +252,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outl
 
 /* Leaflet overrides */
 .leaflet-container { font-family: var(--sans); }
+.map-wrap .leaflet-top, .map-wrap .leaflet-bottom { z-index: 600; }
 .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: var(--shadow); }
 .leaflet-popup-content { margin: 14px 16px; }
 .zone-popup h4 { font-size: 1.05rem; margin: 2px 0 6px; }

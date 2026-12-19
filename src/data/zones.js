@@ -32,7 +32,7 @@ const temples = [
     id_: "'Pura Ibu' Bali di lereng Gunung Agung — kompleks lebih dari 80 pura dan tempat persembahyangan terpenting di pulau ini.",
   },
   {
-    id: 'lempuyang', name: 'Pura Lempuyang Luhur', tier: 'sad', center: [-8.3906, 115.6311], core: 450,
+    id: 'lempuyang', name: 'Pura Lempuyang Luhur', tier: 'sad', center: [-8.395278, 115.647778], core: 450,
     regency: 'Karangasem',
     en: 'One of the Sad Kahyangan guarding the east of the island, reached by a climb of over 1,700 steps on Mount Lempuyang.',
     id_: 'Salah satu Sad Kahyangan penjaga timur pulau, dicapai dengan mendaki lebih dari 1.700 anak tangga di Gunung Lempuyang.',
@@ -128,10 +128,22 @@ const temples = [
     id_: 'Kompleks pura dan pemakaman abad ke-11 yang dipahat pada tebing lembah Sungai Pakerisan.',
   },
   {
-    id: 'pegulingan', name: 'Pura Pegulingan', tier: 'dang', center: [-8.364167, 115.3225], core: 250,
+    id: 'pegulingan', name: 'Pura Pegulingan', tier: 'dang', center: [-8.414985, 115.317773], core: 250,
     regency: 'Gianyar', source: 'UNESCO Cultural Landscape of Bali',
     en: 'Historic temple site included in the Cultural Landscape of Bali’s Subak System.',
     id_: 'Situs pura bersejarah yang termasuk dalam Lanskap Budaya Sistem Subak Bali.',
+  },
+  {
+    id: 'gunung-sari-siangan', name: 'Pura Gunung Sari (Siangan)', tier: 'dang', center: [-8.5057, 115.3112], core: 250,
+    regency: 'Gianyar', source: 'Siangan locality · approximate marker',
+    en: 'Pura Gunung Sari in Siangan, Gianyar. The marker uses the locality coordinates and is approximate.',
+    id_: 'Pura Gunung Sari di Siangan, Gianyar. Penanda memakai koordinat wilayah desa, sehingga posisinya perkiraan.',
+  },
+  {
+    id: 'petitenget', name: 'Pura Petitenget', tier: 'dang', center: [-8.68209, 115.15267], core: 300,
+    regency: 'Badung', source: 'OpenStreetMap · Badung Regency RTRW',
+    en: 'Coastal temple in Kerobokan Kelod, near the Petitenget beach access.',
+    id_: 'Pura pesisir di Kerobokan Kelod, dekat akses pantai Petitenget.',
   },
 ];
 
