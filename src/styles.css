@@ -131,6 +131,8 @@ section { padding: 72px 0; }
 
 /* ---------- Map section ---------- */
 .map-section { background: var(--paper); }
+/* Let the heading text wrap (instead of the stats wrapping) when a translation is longer */
+.map-section .section-head > div:first-child { flex: 1 1 0; min-width: 280px; }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
