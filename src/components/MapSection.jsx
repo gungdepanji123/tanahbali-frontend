@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, animate, motion, useMotionValue, useTransform } from 'motion/react';
 import { useLang } from '../i18n.js';
 import {
   MOCK_ZONES, CATEGORIES, CATEGORY_COLORS, STATUS_ORDER, TIER_RADIUS, REGENCIES,
 } from '../data/zones.js';
 import { shapeContains, shapeCenter, areaHectares, formatCoord } from '../utils/geo.js';
 import ZoneMap from './ZoneMap.jsx';
+import Coverflow from './Coverflow.jsx';
+import { TEMPLE_PHOTOS } from '../data/templePhotos.js';
 
 const load = (key, fallback) => {
   try {
@@ -16,9 +19,9 @@ const load = (key, fallback) => {
 
 const ROLES = ['investor', 'government', 'community'];
 
-export default function MapSection({ onComment }) {
+export default function MapSection({ initialRole = 'investor', onComment }) {
   const { lang, t } = useLang();
-  const [role, setRole] = useState('investor');
+  const [role, setRole] = useState(initialRole);
   const [mode, setMode] = useState('browse');
   const [userZones, setUserZones] = useState(() => load('tb.userZones', []));
   const [overrides, setOverrides] = useState(() => load('tb.overrides', {}));
@@ -105,6 +108,7 @@ export default function MapSection({ onComment }) {
   }, [checkPoint, allZones]);
 
   const selected = allZones.find((z) => z.id === selectedId);
+  const selectedPhotos = selected ? TEMPLE_PHOTOS[selected.id] : null;
 
   const changeRole = (r) => {
     setRole(r);
@@ -181,16 +185,26 @@ export default function MapSection({ onComment }) {
     <section className="map-section" id="map">
       <div className="container">
         <div className="section-head">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2>{t('map.title')}</h2>
             <p>{t('map.subtitle')}</p>
-          </div>
+          </motion.div>
           <div className="stats">
-            {['forbidden', 'restricted', 'available', 'pending'].map((s) => (
-              <div key={s} className={`stat stat-${s}`}>
-                <strong>{stats[s] || 0}</strong>
+            {['forbidden', 'restricted', 'available', 'pending'].map((s, i) => (
+              <motion.div
+                key={s}
+                className={`stat stat-${s}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.25 + i * 0.07, ease: [0.16, 1, 0.3, 1] } }}
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              >
+                <strong><CountUp value={stats[s] || 0} /></strong>
                 <span>{t(`stat.${s}`)}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -203,7 +217,14 @@ export default function MapSection({ onComment }) {
               <div className="role-tabs">
                 {ROLES.map((r) => (
                   <button key={r} className={role === r ? 'active' : ''} onClick={() => changeRole(r)}>
-                    {t(`role.${r}`)}
+                    {role === r && (
+                      <motion.span
+                        className="role-tab-pill"
+                        layoutId="role-tab-pill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 36 }}
+                      />
+                    )}
+                    <span className="role-tab-label">{t(`role.${r}`)}</span>
                   </button>
                 ))}
               </div>
@@ -319,6 +340,7 @@ export default function MapSection({ onComment }) {
                 onComment={() => onComment(`${selected.name[lang]} (${formatCoord(shapeCenter(selected.shape))})`)}
                 onRemove={() => removeZone(selected.id)}
                 onOverride={(s) => setOverride(selected.id, s)}
+                photoCount={selectedPhotos?.length || 0}
               />
             ) : (
               <>
@@ -390,6 +412,26 @@ export default function MapSection({ onComment }) {
             />
           </div>
         </div>
+
+        <AnimatePresence mode="wait">
+          {selectedPhotos && (
+            <motion.div
+              key={selected.id}
+              id="temple-photos"
+              className="temple-photos"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20, transition: { duration: 0.25 } }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="temple-photos-head">
+                <span className="panel-label">{t('photos.label')}</span>
+                <h3>{selected.name[lang]}</h3>
+              </div>
+              <Coverflow photos={selectedPhotos} label={`${t('photos.label')}: ${selected.name[lang]}`} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -427,7 +469,7 @@ function CheckResult({ point, results, onClear, onSelect }) {
   );
 }
 
-function ZoneDetail({ z, role, onBack, onComment, onRemove, onOverride }) {
+function ZoneDetail({ z, role, onBack, onComment, onRemove, onOverride, photoCount }) {
   const { lang, t } = useLang();
   const ha = areaHectares(z.shape);
   return (
@@ -441,6 +483,25 @@ function ZoneDetail({ z, role, onBack, onComment, onRemove, onOverride }) {
         {z.userAdded && <span className="badge badge-user">{t('detail.yours')}</span>}
       </div>
       <p className="detail-desc">{z.description[lang] || '—'}</p>
+      {photoCount > 0 && (
+        <motion.button
+          className="photos-link"
+          onClick={() => document.getElementById('temple-photos')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+          whileHover="hover"
+          initial="rest"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="M21 16l-5-5-8 8" />
+          </svg>
+          {t('photos.view')} ({photoCount})
+          <motion.svg
+            viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+            variants={{ rest: { y: 0 }, hover: { y: 3 } }}
+          >
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </motion.svg>
+        </motion.button>
+      )}
       <dl>
         <dt>{t('detail.regency')}</dt><dd>{z.regency}</dd>
         <dt>{z.category === 'community' ? t('detail.reporter') : t('detail.source')}</dt><dd>{z.source}</dd>
@@ -461,4 +522,15 @@ function ZoneDetail({ z, role, onBack, onComment, onRemove, onOverride }) {
       </div>
     </div>
   );
+}
+
+// Animates a number up from 0 the first time, then between values as they change.
+function CountUp({ value }) {
+  const mv = useMotionValue(0);
+  const rounded = useTransform(mv, (v) => Math.round(v));
+  useEffect(() => {
+    const controls = animate(mv, value, { duration: 1.2, ease: [0.16, 1, 0.3, 1] });
+    return () => controls.stop();
+  }, [mv, value]);
+  return <motion.span>{rounded}</motion.span>;
 }
