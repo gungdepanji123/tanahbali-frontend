@@ -91,6 +91,48 @@ const temples = [
     en: 'Coastal temple on the north shore, home to a large troop of sacred monkeys.',
     id_: 'Pura pesisir di pantai utara, rumah bagi kawanan kera suci.',
   },
+  {
+    id: 'taman-ayun', name: 'Pura Taman Ayun', tier: 'dang', center: [-8.541654, 115.172569], core: 350,
+    regency: 'Badung', source: 'Indonesian Cultural Heritage Registry',
+    en: 'Historic royal temple complex in Mengwi, surrounded by water gardens and linked to Bali’s subak landscape.',
+    id_: 'Kompleks pura kerajaan bersejarah di Mengwi, dikelilingi taman air dan terkait dengan lanskap subak Bali.',
+  },
+  {
+    id: 'goa-gajah', name: 'Pura Goa Gajah', tier: 'dang', center: [-8.52354, 115.28666], core: 300,
+    regency: 'Gianyar', source: 'UNESCO Cultural Landscape of Bali',
+    en: 'Archaeological temple complex near Ubud, known for its rock-cut cave and bathing pools.',
+    id_: 'Kompleks pura arkeologis dekat Ubud, dikenal dengan gua pahatan batu dan kolam pemandian.',
+  },
+  {
+    id: 'kehen', name: 'Pura Kehen', tier: 'dang', center: [-8.441827, 115.359902], core: 300,
+    regency: 'Bangli', source: 'Bangli Regency Culture Office',
+    en: 'An old temple complex on the southern slope of Bangli Hill, historically associated with the Bangli kingdom.',
+    id_: 'Kompleks pura kuno di lereng selatan Bukit Bangli, yang secara historis terkait dengan Kerajaan Bangli.',
+  },
+  {
+    id: 'sakenan', name: 'Pura Dalem Sakenan', tier: 'dang', center: [-8.725129, 115.2294], core: 300,
+    regency: 'Denpasar', source: 'Bali temple heritage records',
+    en: 'Important sea temple on Serangan Island, associated with the teachings of Dang Hyang Nirartha.',
+    id_: 'Pura laut penting di Pulau Serangan, terkait dengan ajaran Dang Hyang Nirartha.',
+  },
+  {
+    id: 'ponjok-batu', name: 'Pura Ponjok Batu', tier: 'dang', center: [-8.1011, 115.2764], core: 300,
+    regency: 'Buleleng', source: 'Buleleng Regency Culture Office',
+    en: 'Coastal temple on Bali’s north-east shore, set on a rocky point beside a sacred spring.',
+    id_: 'Pura pesisir di pantai timur laut Bali, berada di tanjung berbatu di samping mata air suci.',
+  },
+  {
+    id: 'gunung-kawi', name: 'Pura Gunung Kawi', tier: 'dang', center: [-8.423056, 115.312778], core: 350,
+    regency: 'Gianyar', source: 'UNESCO Cultural Landscape of Bali',
+    en: 'Eleventh-century temple and funerary complex carved into the cliffs of the Pakerisan River valley.',
+    id_: 'Kompleks pura dan pemakaman abad ke-11 yang dipahat pada tebing lembah Sungai Pakerisan.',
+  },
+  {
+    id: 'pegulingan', name: 'Pura Pegulingan', tier: 'dang', center: [-8.364167, 115.3225], core: 250,
+    regency: 'Gianyar', source: 'UNESCO Cultural Landscape of Bali',
+    en: 'Historic temple site included in the Cultural Landscape of Bali’s Subak System.',
+    id_: 'Situs pura bersejarah yang termasuk dalam Lanskap Budaya Sistem Subak Bali.',
+  },
 ];
 
 const templeZones = temples.flatMap((t) => [
@@ -102,7 +144,7 @@ const templeZones = temples.flatMap((t) => [
     name: { en: t.name, id: t.name },
     description: { en: t.en, id: t.id_ },
     regency: t.regency,
-    source: 'PHDI Bali · Desa Adat',
+    source: t.source || 'PHDI Bali · Desa Adat',
     shape: { type: 'circle', center: t.center, radius: t.core },
     updated: '2026-10-02',
   },

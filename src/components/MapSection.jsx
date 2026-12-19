@@ -35,10 +35,42 @@ export default function MapSection({ onComment }) {
   useEffect(() => localStorage.setItem('tb.overrides', JSON.stringify(overrides)), [overrides]);
 
   const allZones = useMemo(
-    () =>
-      [...MOCK_ZONES, ...userZones]
+    () => {
+      const zones = [...MOCK_ZONES, ...userZones]
         .map((z) => (overrides[z.id] ? { ...z, ...overrides[z.id] } : z))
-        .filter((z) => z.status !== 'rejected'),
+        .filter((z) => z.status !== 'rejected');
+      const templeBuffers = zones
+        .filter((z) => z.category === 'temple' && !z.isBuffer)
+        .filter((temple) => !zones.some((z) => z.isBuffer && z.parentId === temple.id))
+        .map((temple) => {
+          const tier = TIER_RADIUS[temple.tier] ? temple.tier : 'dang';
+          return {
+            id: `${temple.id}-radius`,
+            parentId: temple.id,
+            category: 'temple',
+            status: 'restricted',
+            tier,
+            isBuffer: true,
+            name: {
+              en: `Sacred radius — ${temple.name.en}`,
+              id: `Radius kesucian — ${temple.name.id}`,
+            },
+            description: {
+              en: `Illustrative ${TIER_RADIUS[tier] / 1000} km sacred radius around ${temple.name.en}.`,
+              id: `Radius kesucian ilustratif ${TIER_RADIUS[tier] / 1000} km di sekitar ${temple.name.id}.`,
+            },
+            regency: temple.regency,
+            source: 'Illustrative sacred radius',
+            shape: {
+              type: 'circle',
+              center: shapeCenter(temple.shape),
+              radius: TIER_RADIUS[tier],
+            },
+            updated: temple.updated,
+          };
+        });
+      return [...zones, ...templeBuffers];
+    },
     [userZones, overrides]
   );
 
